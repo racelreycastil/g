@@ -6,7 +6,12 @@ const passList = document.getElementById('pass-rules');
 const err = document.getElementById('login-err');
 const loggedIn = document.getElementById('logged-in');
 
-
+const emailRules = [
+  ['Contains one @ sign', v => v.split('@').length === 2],
+  ['Has a name before the @', v => /^[^\s@]+@/.test(v)],
+  ['Has a domain such as example.com', v => /@[^\s@]+\.[^\s@]{2,}$/.test(v)],
+  ['Has no spaces', v => v.length > 0 && !/\s/.test(v)]
+];
 const passRules = [['At least 6 characters', v => v.length >= 6]];
 
 const check = (ul, rules, value) => {
