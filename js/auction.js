@@ -22,7 +22,7 @@ const draw = () => {
     <h3>${a.name}</h3>
     <p class="small">by ${a.brand}</p>
     <p class="price"></p>
-    <p class="small bids"></p>
+    <p class="small biddings"></p>
     <p class="timer"></p>
     <button class="button" type="button" data-id="${a.id}"></button>
   </div>`).join('');
@@ -42,7 +42,7 @@ const paint = (a, st, left) => {
     btn.textContent = 'Bid ' + money(st.price + a.inc);
   } else if (st.mine && !st.claimed) {
     btn.dataset.mode = 'win';
-    btn.textContent = 'You Won - Add to Cart';
+    btn.textContent = 'You Won - Please Claim';
   } else {
     btn.dataset.mode = 'none';
     btn.disabled = true;
@@ -79,7 +79,7 @@ grid.addEventListener('click', e => {
   }
   if (!requireLogin()) return;
   if (st.mine) {
-    toast('You already lead this auction');
+    toast('Auction leaded');
     return;
   }
   st.price = Math.round((st.price + a.inc) * 100) / 100;
