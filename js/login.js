@@ -65,4 +65,6 @@ form.addEventListener('submit', e => {
 document.getElementById('logout-btn').addEventListener('click', logout);
 document.addEventListener('authchange', view);
 
-
+check(emailList, emailRules, '');
+check(passList, passRules, '');
+view();
