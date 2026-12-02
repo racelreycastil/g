@@ -141,7 +141,20 @@ if (read('events', null) === null) {
 const bellBtn = document.getElementById('bell');
 const eventsBox = document.getElementById('events-box');
 
+bellBtn.addEventListener('click', e => {
+  e.stopPropagation();
+  eventsBox.hidden = !eventsBox.hidden;
+  if (eventsBox.hidden) return;
+  renderEvents(document.getElementById('bell-list'), 8);
+  const list = read('events', []);
+  list.forEach(x => { x.read = true; });
+  save('events', list);
+  refreshHeader();
+});
 
+document.addEventListener('click', e => {
+  if (!eventsBox.contains(e.target)) eventsBox.hidden = true;
+});
 
 document.getElementById('theme-btn').addEventListener('click', () => {
   const now = document.documentElement.dataset.theme;
