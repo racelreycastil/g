@@ -85,7 +85,23 @@ const setCart = list => {
   refreshHeader();
 };
 
+const addToCart = item => {
+  const list = getCart();
+  const found = list.find(i => i.id === item.id);
+  if (found) found.qty += 1;
+  else list.push({ id: item.id, name: item.name, price: item.price, img: item.img, qty: 1 });
+  setCart(list);
+  toast(item.name + ' added to cart');
+  logEvent('You added ' + item.name + ' to your cart', false);
+};
 
+const requireLogin = () => {
+  if (getUser()) return true;
+  sessionStorage.setItem('next', location.pathname.split('/').pop() || 'index.html');
+  toast('Please log in first');
+  setTimeout(() => { location.href = 'login.html'; }, 900);
+  return false;
+};
 
 const logout = () => {
   localStorage.removeItem('user');
