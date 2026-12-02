@@ -6,6 +6,16 @@ const read = (k, d) => {
     return d;
   }
 };
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const money = n => '$' + n.toFixed(2);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const themes = ['light', 'dark', 'sand'];
+
+const getUser = () => read('user', null);
+const getCart = () => read('cart', []);
+const cartCount = () => getCart().reduce((n, i) => n + i.qty, 0);
+const cartTotal = () => getCart().reduce((n, i) => n + i.qty * i.price, 0);
+const soldOf = p => p.sold + (read('sold', {})[p.id] || 0);
 
 const ago = t => {
   const m = Math.floor((Date.now() - t) / 60000);
