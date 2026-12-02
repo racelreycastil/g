@@ -9,7 +9,12 @@ const start = () => {
   save('auctions', s);
 };
 
-
+const clock = n => {
+  const h = String(Math.floor(n / 3600)).padStart(2, '0');
+  const m = String(Math.floor((n % 3600) / 60)).padStart(2, '0');
+  const s = String(n % 60).padStart(2, '0');
+  return h + ':' + m + ':' + s;
+};
 
 const draw = () => {
   grid.innerHTML = AUCTIONS.map(a => `<div class="item" id="${a.id}">
