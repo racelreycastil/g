@@ -132,7 +132,11 @@ if (read('events', null) === null) {
   const now = Date.now();
   save('events', [
     { text: 'Racel posted a trade for a Microcontroller Board', t: now - 5 * 60000, read: false },
-    
+    { text: 'Rare Vacuum Tube just received a new bid', t: now - 14 * 60000, read: false },
+    { text: 'New tutorial: Build Your First Circuit', t: now - 3600000, read: false },
+    { text: 'Welcome to Skrapyard', t: now - 7200000, read: true }
+  ]);
+}
 
 const bellBtn = document.getElementById('bell');
 const eventsBox = document.getElementById('events-box');
