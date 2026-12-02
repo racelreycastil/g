@@ -1,7 +1,7 @@
 const stats = [
-  ['Items in your cart', cartCount()],
-  ['Auctions you lead', Object.values(read('auctions', {})).filter(a => a.mine).length],
-  ['Trade offers sent', Object.keys(read('offers', {})).length],
+  ['Items', cartCount()],
+  ['Auctions', Object.values(read('auctions', {})).filter(a => a.mine).length],
+  ['Trades', Object.keys(read('offers', {})).length],
   ['Lessons you voted on', Object.values(read('votes', {})).filter(v => v !== 0).length],
   ['Messages sent to support', read('messages', []).length]
 ];
