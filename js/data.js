@@ -14,21 +14,21 @@ const PRODUCTS = [
 ];
 
 const AUCTIONS = [
-  { id: 'a1', name: 'Vintage Capacitor Set', brand: 'Voltrix Labs', price: 42.0, inc: 2.0, seconds: 5400, trend: 'up', img: 'auction-1.png' },
-  { id: 'a2', name: 'Rare Vacuum Tube', brand: 'Ohmcraft Pro', price: 28.5, inc: 1.5, seconds: 1800, trend: 'down', img: 'auction-2.png' },
-  { id: 'a3', name: 'Surplus Servo Motor', brand: 'Zenith Dynamics', price: 65.0, inc: 5.0, seconds: 12600, trend: 'up', img: 'auction-3.png' },
-  { id: 'a4', name: 'Audio Transformer', brand: 'Voltrix Labs', price: 54.0, inc: 3.0, seconds: 9000, trend: 'up', img: 'auction-4.png' },
-  { id: 'a5', name: 'Crystal Oscillator', brand: 'Quartzline', price: 19.0, inc: 1.0, seconds: 3600, trend: 'down', img: 'auction-5.png' },
-  { id: 'a6', name: 'Reed Relay Pack', brand: 'Ohmcraft Pro', price: 33.0, inc: 2.0, seconds: 7200, trend: 'up', img: 'auction-6.png' }
+  { id: 'a1', name: 'Vintage Capacitor Set', brand: 'Esmering', price: 42.0, inc: 2.0, seconds: 5400, trend: 'up', img: 'auction-1.png' },
+  { id: 'a2', name: 'Rare Vacuum Tube', brand: 'Goys', price: 28.5, inc: 1.5, seconds: 1800, trend: 'down', img: 'auction-2.png' },
+  { id: 'a3', name: 'Surplus Servo Motor', brand: 'Benhard', price: 65.0, inc: 5.0, seconds: 12600, trend: 'up', img: 'auction-3.png' },
+  { id: 'a4', name: 'Audio Transformer', brand: 'Awanon', price: 54.0, inc: 3.0, seconds: 9000, trend: 'up', img: 'auction-4.png' },
+  { id: 'a5', name: 'Crystal Oscillator', brand: 'Larps', price: 19.0, inc: 1.0, seconds: 3600, trend: 'down', img: 'auction-5.png' },
+  { id: 'a6', name: 'Reed Relay Pack', brand: 'MY Crafts', price: 33.0, inc: 2.0, seconds: 7200, trend: 'up', img: 'auction-6.png' }
 ];
 
 const TRADES = [
-  { id: 't1', item: 'Microcontroller Board', user: 'MakerMia', wants: 'Soldering Iron Kit', trust: 96, trades: 48, img: 'trading-1.png' },
-  { id: 't2', item: 'Battery Pack', user: 'VoltVince', wants: 'Breadboard', trust: 88, trades: 21, img: 'trading-2.png' },
-  { id: 't3', item: 'Multimeter', user: 'CircuitSam', wants: 'Microchips', trust: 100, trades: 9, img: 'trading-3.png' },
-  { id: 't4', item: 'Wire Spool', user: 'SparkySue', wants: 'Jumper Cables', trust: 92, trades: 33, img: 'trading-4.png' },
-  { id: 't5', item: 'Solar Panel', user: 'GridGuy', wants: 'Battery Pack', trust: 81, trades: 14, img: 'trading-5.png' },
-  { id: 't6', item: 'USB Flash Drive', user: 'ByteBen', wants: 'Cooling Fan', trust: 94, trades: 27, img: 'trading-6.png' }
+  { id: 't1', item: 'Microcontroller Board', user: 'Racel', wants: 'Soldering Iron Kit', trust: 96, trades: 48, img: 'trading-1.png' },
+  { id: 't2', item: 'Battery Pack', user: 'Rey', wants: 'Breadboard', trust: 88, trades: 21, img: 'trading-2.png' },
+  { id: 't3', item: 'Multimeter', user: 'Castil', wants: 'Microchips', trust: 100, trades: 9, img: 'trading-3.png' },
+  { id: 't4', item: 'Wire Spool', user: 'Rousell', wants: 'Jumper Cables', trust: 92, trades: 33, img: 'trading-4.png' },
+  { id: 't5', item: 'Solar Panel', user: 'Rai', wants: 'Battery Pack', trust: 81, trades: 14, img: 'trading-5.png' },
+  { id: 't6', item: 'USB Flash Drive', user: 'Kastroll', wants: 'Cooling Fan', trust: 94, trades: 27, img: 'trading-6.png' }
 ];
 
 const LESSONS = [
