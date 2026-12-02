@@ -27,7 +27,16 @@ const draw = () => {
   grid.innerHTML = list.map(card).join('') || '<p>No trades match your search.</p>';
 };
 
-
+const reply = t => {
+  setTimeout(() => {
+    const o = offers();
+    if (o[t.id] !== 'sent') return;
+    const yes = Math.random() < t.trust / 100;
+    o[t.id] = yes ? 'accepted' : 'declined';
+    save('offers', o);
+    logEvent(t.user + (yes ? ' accepted' : ' declined') + ' your offer for ' + t.item, true);
+    draw();
+  }, 5000 + Math.random() * 6000);
 };
 
 grid.addEventListener('click', e => {
