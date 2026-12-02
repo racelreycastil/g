@@ -15,7 +15,18 @@ const drawSent = () => {
   </li>`).join('');
 };
 
-
+const validate = () => {
+  const name = byId('c-name').value.trim();
+  const email = byId('c-email').value.trim();
+  const order = byId('c-order').value.trim();
+  const text = byId('c-message').value.trim();
+  let ok = true;
+  ok = setErr('c-name', name.length < 2 ? 'Enter your name.' : '') && ok;
+  ok = setErr('c-email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? '' : 'Enter a valid email like name@example.com.') && ok;
+  ok = setErr('c-order', order && !/^SK-\d{6}$/.test(order) ? 'Order numbers look like SK-123456.' : '') && ok;
+  ok = setErr('c-message', text.length < 10 ? 'Write at least 10 characters.' : '') && ok;
+  return ok;
+};
 
 form.addEventListener('submit', e => {
   e.preventDefault();
