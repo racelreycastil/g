@@ -38,18 +38,7 @@ const paint = l => {
   box.querySelector('[data-v="-1"]').classList.toggle('on', v === -1);
 };
 
-grid.addEventListener('click', e => {
-  const b = e.target.closest('.vote');
-  if (!b) return;
-  const l = LESSONS.find(x => x.id === b.dataset.id);
-  const want = Number(b.dataset.v);
-  const all = votes();
-  all[l.id] = all[l.id] === want ? 0 : want;
-  save('votes', all);
-  paint(l);
-  if (all[l.id] === 0) logEvent('You removed your vote on ' + l.title, false);
-  else logEvent('You ' + (want === 1 ? 'upvoted ' : 'downvoted ') + l.title, false);
-});
+
 
 [kind, order].forEach(el => el.addEventListener('input', draw));
 draw();
