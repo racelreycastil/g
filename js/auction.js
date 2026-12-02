@@ -32,10 +32,7 @@ const paint = (a, st, left) => {
   const box = document.getElementById(a.id);
   const price = box.querySelector('.price');
   price.className = 'price ' + st.trend;
-  price.textContent = (st.trend === 'up' ? '\u25B2 ' : '\u25BC ') + money(st.price);
-  box.querySelector('.bids').textContent = st.bids + (st.bids === 1 ? ' bid' : ' bids') + (st.mine ? ' \u00B7 you lead' : '');
-  box.querySelector('.timer').textContent = left > 0 ? 'Ends in ' + clock(left) : 'Auction ended';
-  const btn = box.querySelector('button');
+  
   btn.disabled = false;
   if (left > 0) {
     btn.dataset.mode = 'bid';
